@@ -769,6 +769,350 @@
       padding-bottom: 8px;
     }
 
+    /* Cart & Multi-Item Order Styles */
+    body.has-cart {
+      padding-bottom: calc(var(--nav-height) + 92px);
+    }
+
+    .btn-add-order {
+      flex: 1;
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 15px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-add-order:hover {
+      background: var(--accent);
+      color: #1a1713;
+    }
+
+    .qty-stepper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-deep);
+      border: 1.5px solid var(--accent);
+      border-radius: 12px;
+      padding: 3px;
+      min-height: 44px;
+    }
+
+    .qty-step-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: none;
+      background: var(--accent);
+      color: #1a1713;
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-step-btn:active {
+      transform: scale(0.95);
+    }
+
+    .qty-step-num {
+      font-size: 17px;
+      font-weight: 800;
+      color: #ffffff;
+      min-width: 26px;
+      text-align: center;
+    }
+
+    .btn-wa-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--whatsapp);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
+
+    .btn-wa-icon:hover {
+      background: var(--whatsapp-dark);
+    }
+
+    .btn-wa-icon svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    /* Floating Cart Bar */
+    .cart-bar {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(var(--nav-height) + 10px);
+      z-index: 60;
+      max-width: 936px;
+      margin: 0 auto;
+      background: var(--accent);
+      color: #1a1713;
+      border-radius: 16px;
+      padding: 11px 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cart-bar.visible {
+      display: flex;
+    }
+
+    .cart-bar-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+      min-width: 0;
+    }
+
+    .cart-bar-count {
+      font-size: 13px;
+      font-weight: 800;
+      opacity: 0.85;
+    }
+
+    .cart-bar-total {
+      font-size: 18px;
+      font-weight: 900;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cart-bar-btn {
+      background: #1a1713;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Cart Modal / Drawer */
+    .cart-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .cart-modal-backdrop.open {
+      display: flex;
+    }
+
+    .cart-modal {
+      width: 100%;
+      max-width: 580px;
+      max-height: 86vh;
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+    }
+
+    .cart-modal-head {
+      padding: 16px 18px;
+      background: var(--bg-deep);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cart-modal-head h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .cart-close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: #ffffff;
+      font-size: 22px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cart-modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .cart-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(237, 161, 78, 0.16);
+    }
+
+    .cart-item-row:last-child {
+      border-bottom: none;
+    }
+
+    .cart-item-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .cart-item-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .cart-item-ur {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .cart-item-price {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .cart-row-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .cart-mini-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-deep);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cart-mini-qty {
+      min-width: 22px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .cart-modal-foot {
+      padding: 14px 16px 16px;
+      background: var(--bg-deep);
+      border-top: 1px solid var(--border);
+    }
+
+    .cart-note-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: #ffffff;
+      font-size: 15px;
+      font-family: inherit;
+      margin-bottom: 12px;
+    }
+
+    .cart-note-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .cart-summary-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .cart-summary-label {
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .cart-summary-val {
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .cart-confirm-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin: -6px 0 10px;
+      text-align: right;
+    }
+
+    .cart-foot-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-clear-cart {
+      background: rgba(220, 38, 38, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(220, 38, 38, 0.4);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      white-space: nowrap;
+      min-height: 52px;
+    }
+
     /* Bottom Fixed Nav (5 concise items) */
     .bottom-nav {
       position: fixed;
@@ -880,7 +1224,7 @@
         </div>
         <div class="hero-ornament">Saddar &bull; Rawalpindi</div>
         <p class="hero-urdu urdu">تبارک ہوٹل اینڈ ریسٹورنٹ (رجسٹرڈ)</p>
-        <p class="hero-desc">Tap any section below or search dishes in English or Urdu. Every item includes a direct WhatsApp order button.</p>
+        <p class="hero-desc">Add multiple dishes to your order and send them together on WhatsApp — or tap the WhatsApp icon for a single item.</p>
       </div>
 
       <div class="search-wrap">
@@ -1188,6 +1532,43 @@
     </div>
   </nav>
 
+  <!-- Floating Cart Summary Bar -->
+  <div id="cart-bar" class="cart-bar" role="region" aria-label="Your order summary">
+    <div class="cart-bar-info">
+      <span class="cart-bar-count" id="cart-bar-count">0 items</span>
+      <span class="cart-bar-total" id="cart-bar-total">Rs 0</span>
+    </div>
+    <button type="button" class="cart-bar-btn" id="open-cart-btn">View Order &rarr;</button>
+  </div>
+
+  <!-- Cart Modal / Drawer -->
+  <div id="cart-modal-backdrop" class="cart-modal-backdrop" role="dialog" aria-modal="true" aria-label="Your Order">
+    <div class="cart-modal">
+      <div class="cart-modal-head">
+        <h2>Your Order / <span class="urdu">آپ کا آرڈر</span></h2>
+        <button type="button" class="cart-close-btn" id="close-cart-btn" aria-label="Close order">&times;</button>
+      </div>
+      <div class="cart-modal-body" id="cart-modal-body"></div>
+      <div class="cart-modal-foot">
+        <input type="text" id="cart-note-input" class="cart-note-input" placeholder="Table / Room No. or special note (optional)" aria-label="Table number or order note" />
+        <div class="cart-summary-row">
+          <span class="cart-summary-label">Estimated Total</span>
+          <span class="cart-summary-val" id="cart-summary-val">Rs 0</span>
+        </div>
+        <div class="cart-confirm-note" id="cart-confirm-note" style="display:none;">+ Items with price to be confirmed on WhatsApp</div>
+        <div class="cart-foot-actions">
+          <button type="button" class="btn-clear-cart" id="clear-cart-btn">Clear</button>
+          <a id="send-cart-wa-btn" class="btn-wa" href="#" target="_blank" rel="noopener noreferrer" style="flex:1;">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.07c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.19-4.96-4.38-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.29.15.46.12.63-.07.17-.2.73-.85.93-1.14.19-.29.39-.24.65-.15.27.1 1.7.8 1.99.95.29.15.48.22.55.34.08.13.08.73-.16 1.41z"/>
+            </svg>
+            <span>Order All on WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -1198,6 +1579,7 @@
       const ALLOW_OWNER_PANEL = true; // Set to false to completely disable #/admin when published
       // ===============================================================
       const STORAGE_KEY = "tabarak_pdf_custom_dishes_v1";
+      const CART_STORAGE_KEY = "tabarak_order_cart_v1";
       const DEFAULT_WA_URL = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent("Assalam-o-Alaikum, I want to order from Tabarak Hotel & Restaurant Rawalpindi");
 
       const BASE_MENU = [
@@ -1355,6 +1737,172 @@
         }
       }
 
+      function itemKey(item) {
+        if (item.id) return String(item.id);
+        return (item.cat || "") + "|" + (item.sub || "") + "|" + (item.en || "");
+      }
+
+      function parseNumericPrice(priceStr) {
+        if (!priceStr || priceStr === "-") return null;
+        const clean = String(priceStr).replace(/,/g, "").trim();
+        if (/^\d+$/.test(clean)) return parseInt(clean, 10);
+        return null;
+      }
+
+      function loadCart() {
+        try {
+          const raw = localStorage.getItem(CART_STORAGE_KEY);
+          if (!raw) return {};
+          const parsed = JSON.parse(raw);
+          return parsed && typeof parsed === "object" ? parsed : {};
+        } catch (err) {
+          return {};
+        }
+      }
+
+      let cart = loadCart();
+
+      function saveCart() {
+        try {
+          localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+        } catch (err) {
+          // Ignore storage errors
+        }
+      }
+
+      function formatRs(num) {
+        return "Rs " + Number(num || 0).toLocaleString("en-US");
+      }
+
+      function getCartEntries() {
+        const allMap = {};
+        getAllItems().forEach(function (item) {
+          allMap[itemKey(item)] = item;
+        });
+        const entries = [];
+        Object.keys(cart).forEach(function (k) {
+          const qty = cart[k];
+          if (qty > 0 && allMap[k]) {
+            entries.push({ key: k, item: allMap[k], qty: qty });
+          }
+        });
+        return entries;
+      }
+
+      function buildCartWaUrl(entries) {
+        const lines = ["Assalam-o-Alaikum, I want to order:"];
+        let knownTotal = 0;
+        let hasUnpriced = false;
+        entries.forEach(function (e, idx) {
+          const unit = parseNumericPrice(e.item.price);
+          if (unit !== null) {
+            const lineTotal = unit * e.qty;
+            knownTotal += lineTotal;
+            lines.push((idx + 1) + ". " + e.qty + "x " + e.item.en + " - " + formatRs(lineTotal));
+          } else if (e.item.price && e.item.price !== "-") {
+            hasUnpriced = true;
+            lines.push((idx + 1) + ". " + e.qty + "x " + e.item.en + " (Rs " + e.item.price + " each)");
+          } else {
+            hasUnpriced = true;
+            lines.push((idx + 1) + ". " + e.qty + "x " + e.item.en + " (Ask Price)");
+          }
+        });
+        if (knownTotal > 0) {
+          lines.push("");
+          lines.push("Estimated Total: " + formatRs(knownTotal) + (hasUnpriced ? " (+ confirm remaining items)" : ""));
+        }
+        const noteEl = document.getElementById("cart-note-input");
+        const note = noteEl ? noteEl.value.trim() : "";
+        if (note) {
+          lines.push("Note: " + note);
+        }
+        return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
+      }
+
+      function updateCartUI() {
+        const entries = getCartEntries();
+        let totalQty = 0;
+        let knownTotal = 0;
+        let hasUnpriced = false;
+
+        entries.forEach(function (e) {
+          totalQty += e.qty;
+          const unit = parseNumericPrice(e.item.price);
+          if (unit !== null) {
+            knownTotal += unit * e.qty;
+          } else {
+            hasUnpriced = true;
+          }
+        });
+
+        const bar = document.getElementById("cart-bar");
+        const barCount = document.getElementById("cart-bar-count");
+        const barTotal = document.getElementById("cart-bar-total");
+
+        if (totalQty > 0) {
+          bar.classList.add("visible");
+          document.body.classList.add("has-cart");
+          barCount.textContent = totalQty + (totalQty === 1 ? " item selected" : " items selected");
+          barTotal.textContent = knownTotal > 0
+            ? formatRs(knownTotal) + (hasUnpriced ? "+" : "")
+            : "Price on WhatsApp";
+        } else {
+          bar.classList.remove("visible");
+          document.body.classList.remove("has-cart");
+        }
+
+        const body = document.getElementById("cart-modal-body");
+        const summaryVal = document.getElementById("cart-summary-val");
+        const confirmNote = document.getElementById("cart-confirm-note");
+        const waBtn = document.getElementById("send-cart-wa-btn");
+
+        if (!entries.length) {
+          body.innerHTML = '<div class="empty-state">Your order is empty. Tap <strong>+ Add</strong> on any dish to start building your order.</div>';
+          summaryVal.textContent = "Rs 0";
+          confirmNote.style.display = "none";
+          waBtn.setAttribute("href", DEFAULT_WA_URL);
+        } else {
+          body.innerHTML = entries.map(function (e) {
+            const unit = parseNumericPrice(e.item.price);
+            const priceLabel = unit !== null
+              ? formatRs(unit * e.qty) + (e.qty > 1 ? " (" + formatRs(unit) + " each)" : "")
+              : (e.item.price && e.item.price !== "-" ? "Rs " + escapeHtml(e.item.price) + " each" : "Ask Price");
+            return (
+              '<div class="cart-item-row">' +
+                '<div class="cart-item-info">' +
+                  '<div class="cart-item-title">' + escapeHtml(e.item.en) + '</div>' +
+                  (e.item.ur ? '<div class="cart-item-ur urdu">' + escapeHtml(e.item.ur) + '</div>' : '') +
+                  '<div class="cart-item-price">' + priceLabel + '</div>' +
+                '</div>' +
+                '<div class="cart-row-controls">' +
+                  '<button type="button" class="cart-mini-btn" data-cart-dec="' + escapeHtml(e.key) + '" aria-label="Decrease quantity">&minus;</button>' +
+                  '<span class="cart-mini-qty">' + e.qty + '</span>' +
+                  '<button type="button" class="cart-mini-btn" data-cart-inc="' + escapeHtml(e.key) + '" aria-label="Increase quantity">+</button>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join("");
+          summaryVal.textContent = knownTotal > 0 ? formatRs(knownTotal) : "Confirm on WhatsApp";
+          confirmNote.style.display = hasUnpriced ? "block" : "none";
+          waBtn.setAttribute("href", buildCartWaUrl(entries));
+        }
+      }
+
+      function changeCartQty(key, delta) {
+        const next = (cart[key] || 0) + delta;
+        if (next <= 0) {
+          delete cart[key];
+        } else if (next <= 99) {
+          cart[key] = next;
+        }
+        saveCart();
+        renderAllSections();
+        if (searchInput && searchInput.value.trim()) {
+          searchInput.dispatchEvent(new Event("input"));
+        }
+        updateCartUI();
+      }
+
       function getAllItems() {
         return BASE_MENU.concat(loadCustomDishes());
       }
@@ -1385,15 +1933,23 @@
       }
 
       function renderItemCard(item) {
+        const k = itemKey(item);
+        const qty = cart[k] || 0;
         const isAsk = !item.price || item.price === "-";
         const priceHtml = isAsk
           ? '<span class="item-price ask">Ask Price</span>'
           : '<span class="item-price">Rs ' + escapeHtml(item.price) + '</span>';
-        const btnLabel = isAsk ? "Ask / Order on WhatsApp" : "Order on WhatsApp";
         const customBadge = item.isCustom ? '<span class="custom-badge">Added</span>' : "";
         const removeBtn = item.isCustom
           ? '<button type="button" class="btn-remove" data-remove-id="' + escapeHtml(item.id) + '">Remove</button>'
           : "";
+        const addControl = qty > 0
+          ? '<div class="qty-stepper">' +
+              '<button type="button" class="qty-step-btn" data-cart-dec="' + escapeHtml(k) + '" aria-label="Decrease quantity">&minus;</button>' +
+              '<span class="qty-step-num">' + qty + '</span>' +
+              '<button type="button" class="qty-step-btn" data-cart-inc="' + escapeHtml(k) + '" aria-label="Increase quantity">+</button>' +
+            '</div>'
+          : '<button type="button" class="btn-add-order" data-cart-inc="' + escapeHtml(k) + '">+ Add to Order</button>';
 
         return (
           '<article class="menu-item">' +
@@ -1405,9 +1961,9 @@
               priceHtml +
             '</div>' +
             '<div class="item-actions">' +
-              '<a class="btn-wa-sm" href="' + buildWaUrl(item) + '" target="_blank" rel="noopener noreferrer">' +
+              addControl +
+              '<a class="btn-wa-icon" href="' + buildWaUrl(item) + '" target="_blank" rel="noopener noreferrer" title="Order this item directly on WhatsApp" aria-label="Order ' + escapeHtml(item.en) + ' on WhatsApp">' +
                 waIconSvg() +
-                '<span>' + btnLabel + '</span>' +
               '</a>' +
               removeBtn +
             '</div>' +
@@ -1594,11 +2150,29 @@
           return;
         }
 
+        const incEl = event.target.closest("[data-cart-inc]");
+        if (incEl) {
+          const k = incEl.getAttribute("data-cart-inc");
+          const wasEmpty = !(cart[k] > 0);
+          changeCartQty(k, 1);
+          if (wasEmpty) showToast("Added to order");
+          return;
+        }
+
+        const decEl = event.target.closest("[data-cart-dec]");
+        if (decEl) {
+          changeCartQty(decEl.getAttribute("data-cart-dec"), -1);
+          return;
+        }
+
         const removeEl = event.target.closest("[data-remove-id]");
         if (removeEl) {
           const rid = removeEl.getAttribute("data-remove-id");
           saveCustomDishes(loadCustomDishes().filter(function (d) { return d.id !== rid; }));
+          Object.keys(cart).forEach(function (k) { if (k === rid) delete cart[k]; });
+          saveCart();
           renderAllSections();
+          updateCartUI();
           showToast("Dish removed");
         }
       });
@@ -1702,8 +2276,41 @@
         });
       }
 
+      // Cart Modal Controls
+      const cartBackdrop = document.getElementById("cart-modal-backdrop");
+      document.getElementById("open-cart-btn").addEventListener("click", function () {
+        updateCartUI();
+        cartBackdrop.classList.add("open");
+      });
+      document.getElementById("close-cart-btn").addEventListener("click", function () {
+        cartBackdrop.classList.remove("open");
+      });
+      cartBackdrop.addEventListener("click", function (event) {
+        if (event.target === cartBackdrop) {
+          cartBackdrop.classList.remove("open");
+        }
+      });
+      document.getElementById("clear-cart-btn").addEventListener("click", function () {
+        cart = {};
+        saveCart();
+        renderAllSections();
+        if (searchInput && searchInput.value.trim()) {
+          searchInput.dispatchEvent(new Event("input"));
+        }
+        updateCartUI();
+        cartBackdrop.classList.remove("open");
+        showToast("Order cleared");
+      });
+      document.getElementById("cart-note-input").addEventListener("input", function () {
+        const entries = getCartEntries();
+        if (entries.length) {
+          document.getElementById("send-cart-wa-btn").setAttribute("href", buildCartWaUrl(entries));
+        }
+      });
+
       // Init
       renderAllSections();
+      updateCartUI();
       renderQrCode(qrInput ? qrInput.value : getDefaultQrUrl());
       showPage(getRoute());
     })();
